@@ -1,0 +1,489 @@
+:root {
+  --bg: #eef0f3;
+  --card-bg: #ffffff;
+  --input-bg: #eef0f3;
+  --text-dark: #1a2332;
+  --text-muted: #6b7280;
+  --text-faint: #9ca3af;
+  --navy: #10375c;
+  --danger: #c0392b;
+  --border-radius: 10px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text-dark);
+}
+
+.app {
+  display: flex;
+  gap: 24px;
+  padding: 24px;
+  align-items: flex-start;
+}
+
+/* ---------- Left icon rail ---------- */
+.icon-rail {
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  padding: 12px 4px;
+  width: 96px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.rail-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 4px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.rail-tab .icon { font-size: 18px; }
+
+.rail-tab.active {
+  background: var(--input-bg);
+  color: var(--navy);
+}
+
+/* ---------- Sidebar column ---------- */
+.sidebar {
+  width: 340px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ---------- Empty-state "+ Add" pill button ---------- */
+.empty-state {
+  display: flex;
+  justify-content: center;
+  padding: 20px 0;
+}
+
+.btn-add-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--card-bg);
+  border: 1px solid #e2e5ea;
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-dark);
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.btn-add-pill:hover {
+  background: var(--input-bg);
+}
+
+.btn-add-pill .plus {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* ---------- Already-added item rows (with visibility toggle) ---------- */
+.item-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--input-bg);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.item-row:last-child { border-bottom: none; }
+
+.eye-btn,
+.delete-btn {
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.item-row.hidden-item {
+  color: var(--text-faint);
+}
+
+.item-row.hidden-item .eye-btn {
+  color: var(--text-faint);
+}
+.panel {
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+}
+
+.icon-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .5rem
+}
+
+.delete-btn:hover {
+  color: red;
+}
+
+.panel-actions {
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+}
+
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: inherit;
+}
+
+.panel-actions .btn { flex: 1; }
+
+.btn-clear {
+  background: var(--card-bg);
+  color: var(--danger);
+}
+
+.btn-clear:hover { background: #fdecea; }
+
+.btn-load {
+  background: var(--input-bg);
+  color: var(--text-dark);
+}
+
+.btn-load:hover { background: #e2e5ea; }
+
+.btn-add {
+  width: 100%;
+  background: var(--navy);
+  color: #fff;
+  margin-top: 4px;
+}
+
+.btn-add:hover { opacity: 0.9; }
+
+.form-panel { padding: 24px; }
+
+.form-panel h2 {
+  margin: 0 0 20px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* ---------- Fields ---------- */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.field-row {
+  display: flex;
+  gap: 12px;
+}
+
+.field-row .field { flex: 1; }
+
+.field label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.field label .tag {
+  font-weight: 400;
+  color: var(--text-faint);
+  font-size: 12px;
+  margin-left: 4px;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  border: none;
+  background: var(--input-bg);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 14px;
+  color: var(--text-dark);
+  font-family: inherit;
+}
+
+.field textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: 2px solid var(--navy);
+  outline-offset: 1px;
+}
+
+/* ---------- Accordion sections ---------- */
+.accordion-panel { overflow: hidden; }
+
+.accordion {
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.accordion .left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.accordion .chevron {
+  color: var(--text-muted);
+  transition: transform 0.15s ease;
+}
+
+.accordion-body {
+  padding: 0 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.added-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.added-item {
+  background: var(--input-bg);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+}
+
+.added-item p { margin: 2px 0; }
+
+/* ---------- Resume preview column ---------- */
+
+.preview-wrap {
+  flex: 1;
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.resume-header {
+  background: var(--navy);
+  color: #fff;
+  padding: 36px 40px;
+  text-align: center;
+}
+
+.resume-header h1 {
+  margin: 0 0 12px;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.contact-row {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  opacity: 0.95;
+}
+
+.contact-row span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ---------- Resume preview: typography ---------- */
+.resume-body {
+  padding: 24px 40px 48px;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  color: var(--text-dark);
+}
+
+.section-title {
+  background: var(--input-bg);
+  color: var(--navy);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-align: center;
+  padding: 10px;
+  border-radius: 6px;
+  margin: 28px 0 18px;
+}
+
+.resume-body .section-title:first-child { margin-top: 0; }
+
+.entries {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.entry {
+  display: flex;
+  gap: 24px;
+}
+
+.entry-meta {
+  flex: 0 0 140px;
+}
+
+.entry-dates {
+  font-size: 13px;
+  font-weight: 600;
+  color: #b5651d;
+  margin-bottom: 2px;
+}
+
+.entry-location {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.entry-content {
+  flex: 1;
+}
+
+.entry-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 2px;
+}
+
+.entry-subtitle {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-dark);
+  margin-bottom: 6px;
+}
+
+.entry-description {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-dark);
+  line-height: 1.5;
+}
+
+
+/* ==========================================================
+   Mobile layout (<= 640px)
+   Stack order: icon-rail -> preview -> sidebar (actions,
+   personal details, accordions). Achieved with flex `order`
+   on .app's direct children, so no JSX/markup changes needed.
+   ========================================================== */
+@media (max-width: 640px) {
+
+  .app {
+    flex-direction: column;
+    padding: 12px;
+    gap: 12px;
+  }
+
+  /* 1. Icon rail: becomes a horizontal bar */
+  .icon-rail {
+    order: 1;
+    width: 100%;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .rail-tab {
+    flex-direction: row;
+    gap: 6px;
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+
+  .rail-tab .icon { font-size: 15px; }
+
+  /* 2. Resume preview: shown second, above the form */
+  .preview-wrap {
+    order: 2;
+    width: 100%;
+  }
+
+  .resume-header {
+    padding: 20px 16px;
+  }
+
+  .resume-header h1 { font-size: 20px; }
+
+  .contact-row {
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+  }
+
+  .resume-body { padding: 16px; }
+
+  .section-title { font-size: 13px; margin: 18px 0 12px; }
+
+  .entry-title { font-size: 13px; }
+  .entry-subtitle,
+  .entry-description { font-size: 12px; }
+
+  /* 3. Sidebar: shown last (actions -> personal details ->
+     accordions is already the correct order within it) */
+  .sidebar {
+    order: 3;
+    width: 100%;
+  }
+
+  .form-panel { padding: 16px; }
+
+  .field-row { flex-direction: column; gap: 18px; }
+}
