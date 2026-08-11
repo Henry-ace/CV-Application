@@ -40,7 +40,7 @@ const ExperienceSection = ({experience, addExperience, setExperienceDraft, handl
 
       addExperience(newObj)
 
-      setShowForm(true)
+      setShowForm(false)
     }
     
 
